@@ -1,0 +1,9 @@
+{
+  "name": "studio-yas-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": { "test": "node --test catalog.test.mjs", "test:db": "node db-check.mjs" },
+  "dependencies": { "pg": "^8.16.3" }
+}

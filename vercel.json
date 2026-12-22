@@ -1,0 +1,39 @@
+{
+  "framework": null,
+  "rewrites": [
+    { "source": "/api/owner/slots", "destination": "/api/index?route=owner-slots" },
+    { "source": "/api/owner/reschedule", "destination": "/api/index?route=reschedule" },
+    {
+      "source": "/dona",
+      "destination": "/owner.html"
+    },
+    {
+      "source": "/api/dates",
+      "destination": "/api/index?route=dates"
+    },
+    {
+      "source": "/api/login",
+      "destination": "/api/index?route=login"
+    },
+    {
+      "source": "/api/logout",
+      "destination": "/api/index?route=logout"
+    },
+    {
+      "source": "/api/owner",
+      "destination": "/api/index?route=owner"
+    },
+    {
+      "source": "/api/owner/status",
+      "destination": "/api/index?route=status"
+    },
+    {
+      "source": "/api/owner/hours",
+      "destination": "/api/index?route=hours"
+    },
+    {
+      "source": "/api/feedback",
+      "destination": "/api/index?route=feedback"
+    }
+  ]
+}

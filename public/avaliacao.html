@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avaliação | Yasmim Nails</title><link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
+</head><body>
+  <header class="site-header"><div class="header-inner"><span class="brand"><img class="brand-mark" src="/studio-icon.jpg" alt=""><span class="brand-script">Yasmim<span class="brand-heart">♡</span></span><span class="brand-small">NAILS</span></span></div></header>
+  <main class="page-wrap owner-wrap"><section class="login-panel">
+    <div class="eyebrow"><span class="eyebrow-line"></span> SUA OPINIÃO</div>
+    <h1>Avalie seu atendimento</h1>
+    <p id="feedback-message" class="muted" role="status">Verificando o convite…</p>
+    <form id="feedback-form" hidden>
+      <fieldset class="feedback-field"><legend>Que nota você dá ao atendimento?</legend>
+        <div class="rating-options" id="ratings"></div><small>0 = muito ruim · 5 = excelente</small>
+      </fieldset>
+      <fieldset class="feedback-field"><legend>Você recomendaria o atendimento?</legend>
+        <label><input type="radio" name="recommends" value="sim" required> Sim</label>
+        <label><input type="radio" name="recommends" value="nao" required> Não</label>
+      </fieldset>
+      <p class="form-error" role="alert"></p><button class="solid-btn" type="submit">Enviar avaliação</button>
+    </form>
+  </section></main>
+  <script type="module" src="/avaliacao.js"></script>
+</body></html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f3ed"><title>Dias de atendimento | Yasmim Nails</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="/"><img class="brand-mark" src="/studio-icon.jpg" alt=""><span class="brand-script">Yasmim<span class="brand-heart">♡</span></span><span class="brand-small">NAILS</span></a>
+  </div></header>
+  <main class="page-wrap owner-wrap">
+    <section id="login-panel" class="login-panel">
+      <div class="service-icon"><span data-icon="lock"></span></div>
+      <div class="eyebrow">ACESSO EXCLUSIVO</div>
+      <h1>Dias de atendimento</h1>
+      <p class="muted">Entre para consultar e administrar os agendamentos.</p>
+      <form id="login-form">
+        <label class="field">Senha<input name="password" type="password" autocomplete="current-password" required></label>
+        <p class="form-error" role="alert"></p>
+        <button class="solid-btn" type="submit">Entrar na agenda <span data-icon="arrow"></span></button>
+      </form>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="dashboard-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> STUDIO YASMIM NAILS</div><h1>Dias de atendimento</h1></div>
+        <button id="logout" class="owner-link">Sair</button></div>
+      <div class="stats" id="stats"></div>
+      <div class="dashboard-panel">
+        <div class="panel-heading"><h2>Calendário</h2><button id="clear-day" class="owner-link" type="button" hidden>Mostrar todos</button></div>
+        <p class="muted">Selecione um dia para ver os atendimentos e os dados das clientes.</p>
+        <div id="owner-calendar"></div>
+        <p id="selected-day" class="muted" aria-live="polite"></p>
+      </div>
+      <div class="dashboard-panel">
+        <div class="panel-heading"><h2>Agendamentos</h2>
+          <label class="filter-label">Exibir <select id="filter"><option value="all">Todos</option><option value="upcoming">Próximos</option><option value="today">Hoje</option><option value="concluido">Concluídos</option><option value="cancelado">Cancelados</option></select></label></div>
+        <div id="appointments"></div>
+      </div>
+      <details class="dashboard-panel settings-panel">
+        <summary>Configurar horários de atendimento</summary>
+        <form id="hours-form">
+          <fieldset><legend>Dias de atendimento</legend><div id="days" class="day-options"></div></fieldset>
+          <label class="field">Primeiro horário padrão<input type="time" name="open" max="14:00" required></label>
+          <input type="hidden" name="close" value="23:59">
+          <p class="muted">Os outros dois horários são gerados a cada 4 horas.</p>
+          <label class="field">Datas bloqueadas (uma por linha)<textarea name="blocked" rows="3" placeholder="2027-01-01"></textarea></label>
+          <fieldset><legend>Horários específicos por data</legend>
+            <p class="muted">Escolha uma data e o primeiro horário. Os outros dois serão gerados a cada 4 horas. Deixe vazio para fechar o dia.</p>
+            <label class="field">Data<input id="override-date" type="date" max="2028-12-31"></label>
+            <label class="field">Primeiro horário<input id="override-times" type="time" max="14:00"></label>
+            <button id="add-override" class="owner-link" type="button">Adicionar ou atualizar data</button>
+            <p id="override-error" class="form-error" role="alert"></p>
+            <div id="overrides"></div>
+          </fieldset>
+          <p class="form-error" role="alert"></p><button class="solid-btn" type="submit">Salvar horários</button>
+        </form>
+      </details>
+    </section>
+  </main>
+  <dialog id="reschedule-dialog" class="booking-dialog">
+    <div class="dialog-top"><span class="eyebrow">ALTERAR AGENDAMENTO</span><button class="icon-btn" id="close-reschedule" aria-label="Fechar">×</button></div>
+    <h2>Escolher novo horário</h2>
+    <div id="reschedule-calendar"></div>
+    <p class="field">Horários disponíveis</p><div id="reschedule-times" class="time-grid"></div>
+    <p id="reschedule-error" class="form-error" role="alert"></p>
+    <button id="save-reschedule" class="solid-btn" disabled>Salvar alteração</button>
+  </dialog>
+  <script type="module" src="/owner.js"></script>
+</body>
+</html>
