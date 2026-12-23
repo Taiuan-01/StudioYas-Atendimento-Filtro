@@ -57,10 +57,11 @@ async function refresh() {
 }
 function drawOwnerCalendar() {
   const marked=[...new Set(state.appointments.map(a=>a.date))];
-  const earliest=[state.today,...marked].sort()[0];
+  const blocked=state.hours.blocked;
+  const earliest=[state.today,...marked,...blocked].sort()[0];
   const min=earliest.slice(0,7)+'-01';
   calendar(document.querySelector('#owner-calendar'),{
-    value:selectedDay || state.today, min, marked,
+    value:selectedDay || state.today, min, marked, blocked,
     onChange:date=>{ selectedDay=date; render(); }
   });
 }

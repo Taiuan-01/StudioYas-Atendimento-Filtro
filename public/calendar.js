@@ -1,7 +1,7 @@
 import { todayISO } from '/shared.js';
 const last='2028-12-31';
 const iso=(y,m,d)=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-export function calendar(root,{value,onChange,marked=[],min=todayISO()}) {
+export function calendar(root,{value,onChange,marked=[],blocked=[],min=todayISO()}) {
   const first=min;
   let selected=value || first;
   let [year,month]=selected.split('-').map(Number); month--;
@@ -14,7 +14,7 @@ export function calendar(root,{value,onChange,marked=[],min=todayISO()}) {
     const blanks='<span></span>'.repeat(offset);
     const cells=Array.from({length:total},(_,i)=>{
       const date=iso(year,month,i+1);
-      return '<button type="button" class="cal-day '+(date===selected?'chosen ':'')+(marked.includes(date)?'has-booking':'')+'" data-date="'+date+'" aria-label="'+date.split('-').reverse().join('/')+(marked.includes(date)?', com agendamento':'')+'" aria-pressed="'+(date===selected)+'" '+(date<first || date>last?'disabled':'')+'>'+ (i+1)+'</button>';
+      return '<button type="button" class="cal-day '+(date===selected?'chosen ':'')+(blocked.includes(date)?'has-blocked ':((marked.includes(date)?'has-booking':'')))+'" data-date="'+date+'" aria-label="'+date.split('-').reverse().join('/')+(marked.includes(date)?', com agendamento':'')+'" aria-pressed="'+(date===selected)+'" '+(date<first || date>last?'disabled':'')+'>'+ (i+1)+'</button>';
     }).join('');
     const years=Array.from({length:2028-Number(first.slice(0,4))+1},(_,i)=>Number(first.slice(0,4))+i)
       .map(y=>'<option '+(y===year?'selected':'')+'>'+y+'</option>').join('');

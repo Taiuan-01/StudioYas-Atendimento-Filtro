@@ -211,6 +211,8 @@ textarea { resize:vertical }
 .cal-day.chosen,.cal-day.chosen:hover { background:var(--wine); color:white }
 .cal-day.has-booking { box-shadow:inset 0 -3px 0 #b86a54; background:#f1dbd3 }
 .cal-day.has-booking.chosen { background:var(--wine); box-shadow:inset 0 -3px 0 #eac2c0 }
+.cal-day.has-blocked,.cal-day.has-blocked.chosen,.cal-day.has-blocked.chosen:hover { background:#d78a98; color:white }
+.cal-day.has-blocked:hover:not(:disabled) { background:#bd6879 }
 .cal-day:disabled,.cal-head button:disabled { opacity:.3 }
 .feedback-field { border:0; padding:0; margin:20px 0; color:var(--ink) }
 .feedback-field legend { font-weight:650; margin-bottom:9px }
